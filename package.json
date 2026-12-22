@@ -1,0 +1,58 @@
+{
+  "name": "code-explainer-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "React page for the code explainer",
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "build": "node --env-file-if-exists=.env scripts/build.js",
+    "test": "node scripts/test.js",
+    "lint": "eslint .",
+    "start": "node --env-file-if-exists=.env scripts/start.js",
+    "dev": "nodemon --exec \"node --env-file-if-exists=.env scripts/start.js\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@monaco-editor/react": "4.7.0",
+    "esbuild": "0.28.2",
+    "monaco-editor": "0.58.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "overrides": {
+    "dompurify": "3.5.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.1",
+    "jsdom": "31.3.0",
+    "nodemon": "3.1.11",
+    "prettier": "3.10.3"
+  },
+  "imports": {
+    "#code-editor": "./src/components/CodeEditor.jsx",
+    "#code-diff": "./src/components/CodeDiff.jsx"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "printWidth": 100
+  },
+  "nodemonConfig": {
+    "watch": [
+      "public",
+      "scripts",
+      ".env"
+    ],
+    "ext": "js,html,svg",
+    "signal": "SIGTERM"
+  }
+}
