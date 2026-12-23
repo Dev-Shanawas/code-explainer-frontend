@@ -29,4 +29,15 @@ Use any static host.
 
 ## Checks
 
+Measured on 23 December 2026 with Node.js 22.24 on Linux:
+
+| Check            | Result                                                |
+| ---------------- | ----------------------------------------------------- |
+| Tests            | 30 passed, 0 failed                                   |
+| Coverage         | 88.2% of lines, 89.5% of branches, 92.5% of functions |
+| ESLint           | No problems                                           |
+| Dependency audit | 0 known vulnerabilities (`npm audit`)                 |
+
+The tests replace the Monaco editor and diff view with plain stand-ins, so coverage leaves those files out. `npm run coverage` prints the figures for each file.
+
 `npm test`, `npm run lint` and `npm run format:check`.

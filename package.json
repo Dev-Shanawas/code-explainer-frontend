@@ -10,6 +10,7 @@
   "scripts": {
     "build": "node --env-file-if-exists=.env scripts/build.js",
     "test": "node scripts/test.js",
+    "coverage": "node scripts/test.js --coverage",
     "lint": "eslint .",
     "start": "node --env-file-if-exists=.env scripts/start.js",
     "dev": "nodemon --exec \"node --env-file-if-exists=.env scripts/start.js\"",

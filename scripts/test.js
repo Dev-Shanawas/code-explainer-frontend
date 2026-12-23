@@ -24,9 +24,23 @@ await build({
     '#code-diff': `${root}/test/helpers/FakeCodeDiff.jsx`,
   },
 });
+const coverage = process.argv.includes('--coverage')
+  ? [
+      '--experimental-test-coverage',
+      '--test-coverage-exclude=node_modules/**',
+      '--test-coverage-exclude=test/**',
+    ]
+  : [];
 const { status } = spawnSync(
   process.execPath,
-  ['--enable-source-maps', '--import', './test/helpers/dom.js', '--test', '.test-build/*.test.js'],
+  [
+    '--enable-source-maps',
+    '--import',
+    './test/helpers/dom.js',
+    ...coverage,
+    '--test',
+    '.test-build/*.test.js',
+  ],
   { stdio: 'inherit' },
 );
 rmSync('.test-build', { recursive: true, force: true });
