@@ -23,32 +23,35 @@ export function SnippetList({ store }) {
       <button className="button primary" onClick={() => add({ language: active.language })}>
         New snippet
       </button>
-      <ul className="snippet-list">
-        {snippets.map((item) => {
-          const title = snippetTitle(item.code);
-          return (
-            <li key={item.id} className={item.id === active.id ? 'active' : ''}>
-              <button
-                className="snippet"
-                aria-current={item.id === active.id}
-                onClick={() => select(item.id)}
-              >
-                <span className="snippet-title">{title}</span>
-                <span className="muted">
-                  {LANGUAGE_LABELS[item.language]} · {STATUS_LABELS[item.explain.status]}
-                </span>
-              </button>
-              <button
-                className="remove"
-                aria-label={`Delete ${title}`}
-                onClick={() => remove(item.id)}
-              >
-                ×
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+      <section>
+        <h2>Your snippets</h2>
+        <ul className="snippet-list">
+          {snippets.map((item) => {
+            const title = snippetTitle(item.code);
+            return (
+              <li key={item.id} className={item.id === active.id ? 'active' : ''}>
+                <button
+                  className="snippet"
+                  aria-current={item.id === active.id}
+                  onClick={() => select(item.id)}
+                >
+                  <span className="snippet-title">{title}</span>
+                  <span className={`muted status status-${item.explain.status}`}>
+                    {LANGUAGE_LABELS[item.language]} · {STATUS_LABELS[item.explain.status]}
+                  </span>
+                </button>
+                <button
+                  className="remove"
+                  aria-label={`Delete ${title}`}
+                  onClick={() => remove(item.id)}
+                >
+                  ×
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
       {!canSave && (
         <p className="notice">
           This browser can&apos;t save your history. It will be lost when you close the page.
@@ -60,8 +63,8 @@ export function SnippetList({ store }) {
           <ul className="example-list">
             {examples.map(({ title, language, code }) => (
               <li key={title}>
-                <button className="link" onClick={() => add({ language, code })}>
-                  {title}
+                <button className="example" onClick={() => add({ language, code })}>
+                  {title} <span className="muted">{LANGUAGE_LABELS[language]}</span>
                 </button>
               </li>
             ))}

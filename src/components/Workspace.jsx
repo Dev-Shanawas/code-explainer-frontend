@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from 'react';
 import { isStale } from '../state/snippets.js';
+import { Brand } from './Brand.jsx';
 import { CodePanel } from './CodePanel.jsx';
 import { ExplanationPanel } from './ExplanationPanel.jsx';
 import { SnippetList } from './SnippetList.jsx';
@@ -22,13 +23,13 @@ export function Workspace({ store, sampleMode, onLogOut }) {
   return (
     <div className="workspace">
       <header className="topbar">
-        <h1>Code Explainer</h1>
+        <Brand />
         {sampleMode && (
           <span className="badge" title="Answers were written in advance for the built-in examples">
             Sample mode
           </span>
         )}
-        <button className="button quiet" onClick={onLogOut}>
+        <button className="button" onClick={onLogOut}>
           Log out
         </button>
       </header>

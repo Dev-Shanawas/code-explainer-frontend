@@ -1,5 +1,15 @@
 import { useState } from 'react';
 import { api } from '../lib/api.js';
+import { Brand } from './Brand.jsx';
+
+const DEMO_LINES = [
+  ['def unique(items):'],
+  ['    seen = []'],
+  ['    for item in items:', true],
+  ['        if item not in seen:', true],
+  ['            seen.append(item)', true],
+  ['    return seen'],
+];
 
 export function LoginPage({ notice, onLogin }) {
   const [error, setError] = useState('');
@@ -20,9 +30,10 @@ export function LoginPage({ notice, onLogin }) {
 
   return (
     <main className="login">
-      <form className="login-card" onSubmit={submit}>
-        <h1>Code Explainer</h1>
-        <p className="muted">Paste Python or JavaScript and read what it does in plain English.</p>
+      <Demo />
+      <form className="login-form" onSubmit={submit}>
+        <Brand />
+        <p>Paste Python or JavaScript and read what it does in plain English.</p>
         {notice && <p className="notice">{notice}</p>}
         <label>
           Username
@@ -48,5 +59,25 @@ export function LoginPage({ notice, onLogin }) {
         </button>
       </form>
     </main>
+  );
+}
+
+/** Shows what the app does before the user logs in. */
+function Demo() {
+  return (
+    <figure className="login-demo">
+      <h2>Every sentence points to its lines</h2>
+      <pre className="demo-code">
+        {DEMO_LINES.map(([text, isMarked]) => (
+          <span key={text} className={isMarked ? 'marked' : ''}>
+            {text}
+          </span>
+        ))}
+      </pre>
+      <figcaption className="demo-note">
+        Adds each item only if it isn&apos;t in the list yet, so duplicates are dropped.{' '}
+        <mark>Lines 3–5</mark>
+      </figcaption>
+    </figure>
   );
 }

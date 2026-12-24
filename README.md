@@ -29,12 +29,12 @@ Use any static host.
 
 ## Checks
 
-Measured on 23 December 2026 with Node.js 22.24 on Linux:
+Measured on 24 December 2026 with Node.js 22.24 on Linux:
 
 | Check            | Result                                                |
 | ---------------- | ----------------------------------------------------- |
 | Tests            | 30 passed, 0 failed                                   |
-| Coverage         | 88.2% of lines, 89.5% of branches, 92.5% of functions |
+| Coverage         | 87.3% of lines, 91.0% of branches, 92.8% of functions |
 | ESLint           | No problems                                           |
 | Dependency audit | 0 known vulnerabilities (`npm audit`)                 |
 

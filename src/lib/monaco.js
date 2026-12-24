@@ -20,6 +20,21 @@ export const EDITOR_OPTIONS = {
   wordWrap: 'on',
 };
 
+// These match --surface and --muted in styles.css.
+monaco.editor.defineTheme('explainer-light', {
+  base: 'vs',
+  inherit: true,
+  rules: [],
+  colors: { 'editor.background': '#ffffff', 'editorLineNumber.foreground': '#5d5e63' },
+});
+monaco.editor.defineTheme('explainer-dark', {
+  base: 'vs-dark',
+  inherit: true,
+  rules: [],
+  colors: { 'editor.background': '#1a1c1f', 'editorLineNumber.foreground': '#a2a3a8' },
+});
+
 export function editorTheme() {
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'vs-dark' : 'light';
+  const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  return isDark ? 'explainer-dark' : 'explainer-light';
 }

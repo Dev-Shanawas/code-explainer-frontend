@@ -15,6 +15,16 @@ export function ExplanationPanel({
     <section className="panel explanation" aria-label="Explanation" aria-live="polite">
       {status === 'idle' && (
         <div className="empty">
+          <svg viewBox="0 0 120 72" aria-hidden="true">
+            <path d="M0 26h120v20H0z" fill="var(--marker)" />
+            <path
+              d="M10 12h52M10 36h88M10 60h36"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+          </svg>
           <h2>What does this code do?</h2>
           <p className="muted">
             Paste a snippet and press Explain. Each sentence links to the lines it describes.

@@ -17,6 +17,8 @@ export default function CodeDiff({ original, modified, language }) {
       ...EDITOR_OPTIONS,
       theme: editorTheme(),
       readOnly: true,
+      renderOverviewRuler: false,
+      lineNumbersMinChars: 4,
       originalAriaLabel: 'Your code',
       modifiedAriaLabel: 'Suggested code',
     });

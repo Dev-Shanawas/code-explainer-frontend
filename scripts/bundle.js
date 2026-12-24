@@ -14,6 +14,8 @@ export function bundleOptions({ apiUrl, minify }) {
       splitting: true,
       jsx: 'automatic',
       loader: { '.ttf': 'file' },
+      // Copied from public/ and not bundled.
+      external: ['/fonts/*'],
       define: { 'process.env.NODE_ENV': '"production"', __API_URL__: JSON.stringify(apiUrl) },
     },
     // The editor compares and scans text in a background worker.

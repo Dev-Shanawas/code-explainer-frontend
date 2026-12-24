@@ -25,6 +25,12 @@ export default function OptimizePanel({ snippet, onUse }) {
       <p>
         <RichText text={data.summary} />
       </p>
+      {/* Results saved in the browser before notices existed don't have any. */}
+      {data.notices?.map(({ kind, message }) => (
+        <p key={kind} className="notice">
+          {message}
+        </p>
+      ))}
       {data.changed && (
         <>
           {data.risks && (

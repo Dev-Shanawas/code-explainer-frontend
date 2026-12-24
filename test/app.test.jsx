@@ -176,6 +176,7 @@ describe('optimizing', () => {
         summary: 'Shorter.',
         risks: null,
         problems: [],
+        notices: [{ kind: 'hidden', message: 'It has invisible characters.' }],
       }),
     });
     await press(user, 'Explain');
@@ -183,6 +184,7 @@ describe('optimizing', () => {
     assert.equal((await screen.findByTestId('original')).textContent, CODE);
     assert.equal(screen.getByTestId('modified').textContent, better);
     assert.ok(screen.getByText('Not executed or tested'));
+    assert.ok(screen.getByText('It has invisible characters.'));
     await user.click(button('Replace my code with this version'));
     assert.equal(editor.value, better);
   });
